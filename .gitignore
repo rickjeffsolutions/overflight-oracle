@@ -1,0 +1,120 @@
+# overflight-oracle .gitignore
+# started this like 3 years ago and it's gotten out of hand — sorry future me
+
+# --- secrets / env / keys ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+config/local.*
+config/production.*
+*_credentials.json
+service_account*.json
+
+# stripe / payment stuff (DO NOT COMMIT AGAIN — see incident 2024-11-03)
+stripe_keys.txt
+payment_config_real.yaml
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- node (why do we even have node stuff in this repo, ask Benedikt) ---
+node_modules/
+npm-debug.log*
+yarn-error.log
+.pnp/
+.pnp.js
+
+# --- compiled / artifacts ---
+*.so
+*.dylib
+*.dll
+*.exe
+*.o
+*.a
+*.class
+*.jar
+
+# --- editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# jetbrains stuff — Natalya you need to add your own stuff here
+*.iml
+
+# --- databases / local state ---
+*.sqlite
+*.sqlite3
+*.db
+local_cache/
+.cache/
+
+# --- the PDF situation ---
+# TODO: ask legal if these can ever go on S3 or if we're stuck like this forever
+# нет, они не должны быть в репозитории вообще — CR-1182
+permits/real/
+permits/turkmenistan/
+permits/*.signed.pdf
+airspace_approvals/
+caa_responses/
+# I have 47 PDFs from the DGCA in here and I'm not explaining why to github
+india_dgca_backlog/
+real_permits/
+
+# --- airspace data / maps ---
+*.geojson.bak
+notam_cache/
+raw_notams/
+aixm_local/
+# these are huge and useless unless you're me right now at 2am
+*.tif
+*.ecw
+
+# --- logs ---
+*.log
+logs/
+log/
+
+# --- coverage / test output ---
+htmlcov/
+.coverage
+coverage.xml
+.tox/
+
+# --- misc project garbage ---
+scratch/
+tmp/
+temp/
+wip/
+old/
+# Farrukh said to clean this up in March. it's May.
+FARRUKH_REVIEW_LATER/
+deprecated_permit_logic_DO_NOT_DELETE/
+
+# 이거 지우지 마 — still using in staging somehow
+staging_override_config.json
